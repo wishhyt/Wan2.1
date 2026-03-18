@@ -188,7 +188,7 @@ class WanVace(WanT2V):
             # reshape
             mask = mask[0, :, :, :]
             mask = mask.view(depth, height, vae_stride[1], width,
-                             vae_stride[1])  # depth, height, 8, width, 8
+                             vae_stride[2])  # depth, height, 8, width, 8
             mask = mask.permute(2, 4, 0, 1, 3)  # 8, 8, depth, height, width
             mask = mask.reshape(vae_stride[1] * vae_stride[2], depth, height,
                                 width)  # 8*8, depth, height, width
@@ -497,7 +497,7 @@ class WanVaceMP(WanVace):
         self.ring_size = ring_size
         self.dynamic_load()
 
-        self.device = 'cpu' if torch.cuda.is_available() else 'cpu'
+        self.device = 'cpu'
         self.vid_proc = VaceVideoProcessor(
             downsample=tuple(
                 [x * y for x, y in zip(config.vae_stride, config.patch_size)]),
